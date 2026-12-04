@@ -25,7 +25,8 @@ FileWatch/
 ├── README.md
 ├── screenshots/
 │   ├── hash_comparison.png
-│   └── unchanged_hash_test.png
+│   ├── unchanged_hash_test.png
+│   └── error_handling_test.png
 └── test_folder/
     ├── file1.txt
     ├── file2.txt
