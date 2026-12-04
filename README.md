@@ -1,7 +1,7 @@
 # FileWatch: File Integrity Monitor
 
 ## 1. Project Description
-It uses SHA-256 and SHA-1 hashing to generate file hashes and help identify whether files have been modified.
+FileWatch is a Python-based File Integrity Monitoring (FIM) tool. It uses SHA-256 and SHA-1 hashing to generate file hashes and help identify whether files have been modified.
 
 ## 2. Objective
 The main objective is to detect unauthorized or unexpected changes in files and help maintain data integrity.
@@ -76,4 +76,4 @@ This tool is intended only to monitor files in my own test_folder.
 Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
 ## 10. Conclusion
-FileWatch demonstrates how SHA-256 hashing can be used to identify file changes and support basic file integrity monitoring.
+FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify file changes and support basic file integrity monitoring. SHA-256 is recommended for better security.
