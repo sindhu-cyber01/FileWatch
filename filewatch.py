@@ -53,3 +53,7 @@ result = hash_file("missing.txt")
 
 if result is None:
     print("Test passed: Missing file handled successfully!")
+print("\n===== Unreadable File Test =====")
+result = hash_file("test_folder")
+if result is None:
+    print("Test passed: Unreadable file handled successfully!")
