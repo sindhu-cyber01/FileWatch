@@ -24,7 +24,8 @@ FileWatch/
 ├── filewatch.py
 ├── README.md
 ├── screenshots/
-│   └── hash_comparison.png
+│   ├── hash_comparison.png
+│   └── unchanged_hash_test.png
 └── test_folder/
     ├── file1.txt
     ├── file2.txt
