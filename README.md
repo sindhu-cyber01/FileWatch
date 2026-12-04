@@ -45,7 +45,11 @@ python filewatch.py
 ```
 
 ## 7. Expected Result
-The program displays the SHA-256 hash of each file. If a file is modified, its hash value changes.
+The program displays the SHA-256 hash of each file.
+
+- If a file is modified, its hash value changes.
+- If a file remains unchanged, it produces the same hash when run again.
+- Missing-file errors are handled successfully.
 
 ## 8. Ethical and Legal Note
 This tool should only be used to monitor files that you own or have permission to access. Unauthorized monitoring or access to other people's files is not permitted.
