@@ -1,5 +1,5 @@
 import hashlib
-
+import os
 
 def hash_file(path, algorithm="sha256"):
     if algorithm == "sha256":
@@ -34,7 +34,6 @@ def hash_file(path, algorithm="sha256"):
         print("Error:", error)
         return None
 
-import os
 
 print("Select Hashing Algorithm:")
 print("1. SHA-256 (Recommended)")
@@ -73,6 +72,7 @@ result = hash_file("missing.txt", algorithm)
 
 if result is None:
     print("Test passed: Missing file handled successfully!")
+    
 print("\n===== Unreadable File Test =====")
 result = hash_file("test_folder", algorithm)
 if result is None:
