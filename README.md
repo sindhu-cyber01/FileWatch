@@ -1,7 +1,7 @@
 # FileWatch: File Integrity Monitor
 
 ## 1. Project Description
-FileWatch is a Python-based File Integrity Monitoring (FIM) tool. It uses SHA-256 hashing to check whether files have been modified.
+It uses SHA-256 and SHA-1 hashing to generate file hashes and help identify whether files have been modified.
 
 ## 2. Objective
 The main objective is to detect unauthorized or unexpected changes in files and help maintain data integrity.
@@ -20,7 +20,7 @@ The main objective is to detect unauthorized or unexpected changes in files and 
 5. When file contents change, the hash also changes.
 6. It handles errors such as missing files and permission issues.
 
-## Hashing Algorithm Selection
+## 5. Hashing Algorithm Selection
 
 FileWatch supports two hashing algorithms:
 
@@ -31,7 +31,7 @@ SHA-256 is preferred because it provides better security than SHA-1. Therefore, 
 
 Users can select their preferred algorithm when running the program.
 
-## 5. Project Structure
+## 6. Project Structure
 ```text
 FileWatch/
 ├── filewatch.py
@@ -49,7 +49,7 @@ FileWatch/
     └── file5.txt
 ```
 
-## 6. How to Run
+## 7. How to Run
 1. Install Python 3.
 2. Open the project folder in VS Code.
 3. Open the terminal.
@@ -58,18 +58,22 @@ FileWatch/
 ```bash
 python filewatch.py
 ```
+5. Select the hashing algorithm:
+   - Enter 1 for SHA-256.
+   - Enter 2 for SHA-1.
 
-## 7. Expected Result
-The program displays the SHA-256 hash of each file.
+## 8. Expected Result
+The program displays the hash of each file using the selected algorithm (SHA-256 or SHA-1).
 
 - If a file is modified, its hash value changes.
 - If a file remains unchanged, it produces the same hash when run again.
-- Missing-file errors are handled successfully.
+- Missing-file and permission errors are handled successfully.
+- The user can choose between SHA-256 and SHA-1.
 
-## 8. Ethical and Legal Note
+## 9. Ethical and Legal Note
 This tool is intended only to monitor files in my own test_folder.
 
 Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
-## 9. Conclusion
+## 10. Conclusion
 FileWatch demonstrates how SHA-256 hashing can be used to identify file changes and support basic file integrity monitoring.
