@@ -52,7 +52,9 @@ The program displays the SHA-256 hash of each file.
 - Missing-file errors are handled successfully.
 
 ## 8. Ethical and Legal Note
-This tool should only be used to monitor files that you own or have permission to access. Unauthorized monitoring or access to other people's files is not permitted.
+This tool is intended only to monitor files in my own test_folder.
+
+Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
 ## 9. Conclusion
 FileWatch demonstrates how SHA-256 hashing can be used to identify file changes and support basic file integrity monitoring.
