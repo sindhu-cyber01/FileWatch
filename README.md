@@ -8,15 +8,28 @@ The main objective is to detect unauthorized or unexpected changes in files and 
 
 ## 3. Technologies Used
 - Python 3
-- hashlib – for generating SHA-256 hashes
+- hashlib – for generating SHA-256 and SHA-1 hashes
 - os – for accessing and listing files
 
 ## 4. How It Works
-1. The program reads files in binary mode.
-2. It generates a SHA-256 hash for each file.
-3. It displays the file name and its hash.
-4. When file contents change, the hash also changes.
-5. It handles errors such as missing files and permission issues.
+
+1. The program allows the user to select a hashing algorithm (SHA-256 or SHA-1).
+2. It reads files in binary mode.
+3. It generates a hash for each file using the selected algorithm.
+4. It displays the file name and its corresponding hash.
+5. When file contents change, the hash also changes.
+6. It handles errors such as missing files and permission issues.
+
+## Hashing Algorithm Selection
+
+FileWatch supports two hashing algorithms:
+
+- **SHA-256:** Recommended for file integrity monitoring because it provides stronger collision resistance.
+- **SHA-1:** Also supported for learning and comparison purposes, but it is no longer considered secure against collision attacks.
+
+SHA-256 is preferred because it provides better security than SHA-1. Therefore, SHA-256 is the default hashing algorithm in FileWatch.
+
+Users can select their preferred algorithm when running the program.
 
 ## 5. Project Structure
 ```text
