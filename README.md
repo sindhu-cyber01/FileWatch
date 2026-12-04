@@ -26,7 +26,8 @@ FileWatch/
 ├── screenshots/
 │   ├── hash_comparison.png
 │   ├── unchanged_hash_test.png
-│   └── error_handling_test.png
+│   ├── error_handling_test.png
+│   └── certutil_verification.png
 └── test_folder/
     ├── file1.txt
     ├── file2.txt
