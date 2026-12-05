@@ -46,6 +46,12 @@ FileWatch/
 ├── .gitignore
 ├── README.md
 ├── screenshots/
+|   ├──certutil_verification.png
+│   ├── error_handling_test.png
+│   ├── hash_comparison.png
+│   ├── unchanged_hash_test.png
+│   ├── Week2_Baseline_Creation_and_No_Changes.png
+│   └── Week2_FileWatch_Change_Report_and_Tests.png
 └── test_folder/
     ├── file1.txt
     ├── file3.txt
