@@ -46,7 +46,7 @@ FileWatch/
 ├── .gitignore
 ├── README.md
 ├── screenshots/
-|   ├──certutil_verification.png
+|   ├── certutil_verification.png
 │   ├── error_handling_test.png
 │   ├── hash_comparison.png
 │   ├── unchanged_hash_test.png
