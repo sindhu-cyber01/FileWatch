@@ -35,18 +35,18 @@ Users can select their preferred algorithm when running the program.
 ```text
 FileWatch/
 ├── filewatch.py
+├── filewatch_week2.py
+├── test_filewatch.py
+├── baseline.json
+├── .gitignore
 ├── README.md
 ├── screenshots/
-│   ├── hash_comparison.png
-│   ├── unchanged_hash_test.png
-│   ├── error_handling_test.png
-│   └── certutil_verification.png
 └── test_folder/
     ├── file1.txt
-    ├── file2.txt
     ├── file3.txt
     ├── file4.txt
-    └── file5.txt
+    ├── file5.txt
+    └── file6.txt
 ```
 
 ## 7. How to Run
