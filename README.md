@@ -10,6 +10,10 @@ The main objective is to detect unauthorized or unexpected changes in files and 
 - Python 3
 - hashlib – for generating SHA-256 and SHA-1 hashes
 - os – for accessing and listing files
+- json – for saving and loading the baseline.
+- argparse – for handling baseline and check commands.
+- pytest – for automated testing.
+- datetime – for displaying file modification dates.
 
 ## 4. How It Works
 
@@ -88,6 +92,8 @@ FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify fil
 - Detects deleted files.
 - Scans folders recursively, including subfolders.
 - Reports when no changes are detected.
+- Records file size and last modified date and time.
+- Displays file metadata in the change report.
 
 ### Commands
 
@@ -108,8 +114,9 @@ Test cases include:
 - Added file detection.
 - Modified file detection.
 - Deleted file detection.
+- File metadata verification (file size, modified time, and hash).
 
-All 6 automated tests passed successfully.
+All 7 automated tests passed successfully.
 
 ### Additional Feature: File Metadata
 
