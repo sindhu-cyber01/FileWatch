@@ -85,3 +85,13 @@ def test_deleted_file_detection(tmp_path, capsys):
 
     assert "file1.txt" in captured.out
     assert "Deleted Files:" in captured.out
+
+def test_snapshot_includes_file_metadata(tmp_path):
+    test_file = tmp_path / "sample.txt"
+    test_file.write_text("Hello FileWatch")
+
+    snapshot = build_snapshot(tmp_path)
+
+    assert snapshot["sample.txt"]["size"] == 15
+    assert "modified_time" in snapshot["sample.txt"]
+    assert "hash" in snapshot["sample.txt"]

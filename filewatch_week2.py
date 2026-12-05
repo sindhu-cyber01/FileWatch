@@ -2,6 +2,7 @@ import hashlib
 import os
 import json
 import argparse
+from datetime import datetime
 
 def hash_file(path):
     hasher = hashlib.sha256()
@@ -33,7 +34,14 @@ def build_snapshot(folder_path):
 
             if file_hash is not None:
                 relative_path = os.path.relpath(file_path, folder_path)
-                snapshot[relative_path] = file_hash
+
+                file_info = os.stat(file_path)
+
+                snapshot[relative_path] = {
+                    "hash": file_hash,
+                    "size": file_info.st_size,
+                    "modified_time": file_info.st_mtime
+                }
 
     return snapshot
 
@@ -66,26 +74,46 @@ def check_changes(folder_path, baseline_path="baseline.json"):
 
     modified = {
         filename for filename in old_files & new_files
-        if old_snapshot[filename] != new_snapshot[filename]
+        if old_snapshot[filename]["hash"] != new_snapshot[filename]["hash"]
     }
 
     print("\n===== FileWatch Change Report =====")
 
     print("\nAdded Files:")
     for filename in sorted(added):
+        info = new_snapshot[filename]
+        modified_time = datetime.fromtimestamp(
+            info["modified_time"]
+        ).strftime("%Y-%m-%d %H:%M:%S")
+
         print("+", filename)
+        print("  Size:", info["size"], "bytes")
+        print("  Modified:", modified_time)
 
     print("\nModified Files:")
     for filename in sorted(modified):
+        info = new_snapshot[filename]
+        modified_time = datetime.fromtimestamp(
+            info["modified_time"]
+        ).strftime("%Y-%m-%d %H:%M:%S")
+
         print("*", filename)
+        print("  Size:", info["size"], "bytes")
+        print("  Modified:", modified_time)
 
     print("\nDeleted Files:")
     for filename in sorted(deleted):
+        info = old_snapshot[filename]
+        modified_time = datetime.fromtimestamp(
+            info["modified_time"]
+        ).strftime("%Y-%m-%d %H:%M:%S")
+
         print("-", filename)
+        print("  Size:", info["size"], "bytes")
+        print("  Modified:", modified_time)
 
     if not added and not modified and not deleted:
         print("\nNo changes detected!")
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(

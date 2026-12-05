@@ -1,7 +1,27 @@
 {
-    "file1.txt": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
-    "file2.txt": "23b2d5dae0a87cf945f37093b119d20fc9931de013bf2836d8e3a2e5699d10ac",
-    "file3.txt": "aea2e7302054f643c45d21d7958d432f1306e215a805cc9286574585e708bb6b",
-    "file4.txt": "1a2408b13384c95c2f794e83038381c368cfe8728e4073841cca4faafbd1a95c",
-    "file5.txt": "2119499f7781ccb2f9a76cc7d6ff4b26f0ba63e3098659cc1a53d7d99e890b65"
+    "file1.txt": {
+        "hash": "8b63c0e6df9320dbb97058aacd144dd9a555129fe7fa48b560e5a47354819432",
+        "size": 56,
+        "modified_time": 1796485459.2570462
+    },
+    "file3.txt": {
+        "hash": "aea2e7302054f643c45d21d7958d432f1306e215a805cc9286574585e708bb6b",
+        "size": 14,
+        "modified_time": 1796315466.0918674
+    },
+    "file4.txt": {
+        "hash": "1a2408b13384c95c2f794e83038381c368cfe8728e4073841cca4faafbd1a95c",
+        "size": 15,
+        "modified_time": 1796315491.7198725
+    },
+    "file5.txt": {
+        "hash": "2119499f7781ccb2f9a76cc7d6ff4b26f0ba63e3098659cc1a53d7d99e890b65",
+        "size": 18,
+        "modified_time": 1796315526.6574426
+    },
+    "file6.txt": {
+        "hash": "80ed2ce99f4d64e6e2834e15dcd26d80d94752cb3bf810588e39512fb731906f",
+        "size": 44,
+        "modified_time": 1796485459.2570462
+    }
 }
