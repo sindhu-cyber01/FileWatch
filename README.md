@@ -34,6 +34,7 @@ Users can select their preferred algorithm when running the program.
 ## 6. Project Structure
 ```text
 FileWatch/
+├── .venv/                 # Python virtual environment (not uploaded)
 ├── filewatch.py
 ├── filewatch_week2.py
 ├── test_filewatch.py
