@@ -109,11 +109,17 @@ FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify fil
 
 ### Commands
 
-Create a baseline:
-python filewatch_week2.py baseline
+**Week 2 – Create a baseline**
 
-Check for changes:
+```bash
+python filewatch_week2.py baseline
+```
+
+**Week 2 – Check for changes**
+
+```bash
 python filewatch_week2.py check
+```
 
 ### Automated Testing
 
