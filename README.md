@@ -111,4 +111,18 @@ Test cases include:
 
 All 6 automated tests passed successfully.
 
+### Additional Feature: File Metadata
+
+As an additional improvement, FileWatch records:
+
+- File size in bytes.
+- Last modified date and time.
+- SHA-256 hash of each file.
+
+The change report displays this information for added, modified, and deleted files.
+
+An additional automated test verifies that file metadata is stored correctly.
+
+**Testing Result:** All 7 automated tests passed successfully.
+
 
