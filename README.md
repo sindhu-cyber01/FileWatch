@@ -73,6 +73,38 @@ The program displays the hash of each file using the selected algorithm (SHA-256
 ## 9. Ethical and Legal Note
 This tool is intended only to monitor files in my own test_folder.
 
+## Week 2: Baseline and Change Detection
+
+### Features
+- Creates a baseline of file hashes and saves it in baseline.json.
+- Detects newly added files.
+- Detects modified files.
+- Detects deleted files.
+- Scans folders recursively, including subfolders.
+- Reports when no changes are detected.
+
+### Commands
+
+Create a baseline:
+python filewatch_week2.py baseline
+
+Check for changes:
+python filewatch_week2.py check
+
+### Automated Testing
+
+The project uses pytest for automated testing.
+
+Test cases include:
+- Snapshot includes files.
+- Snapshot includes subfolders.
+- Unchanged folder detection.
+- Added file detection.
+- Modified file detection.
+- Deleted file detection.
+
+All 6 automated tests passed successfully.
+
 Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
 ## 10. Conclusion
