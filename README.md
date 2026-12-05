@@ -72,8 +72,13 @@ The program displays the hash of each file using the selected algorithm (SHA-256
 
 ## 9. Ethical and Legal Note
 This tool is intended only to monitor files in my own test_folder.
+Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
-## Week 2: Baseline and Change Detection
+## 10. Conclusion
+FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify file changes and support basic file integrity monitoring. SHA-256 is recommended for better security.
+
+
+## 11. Week 2: Baseline and Change Detection
 
 ### Features
 - Creates a baseline of file hashes and saves it in baseline.json.
@@ -105,7 +110,4 @@ Test cases include:
 
 All 6 automated tests passed successfully.
 
-Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
-## 10. Conclusion
-FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify file changes and support basic file integrity monitoring. SHA-256 is recommended for better security.
