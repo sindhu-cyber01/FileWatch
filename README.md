@@ -46,7 +46,7 @@ FileWatch/
 ├── .gitignore
 ├── README.md
 ├── screenshots/
-|   ├── certutil_verification.png
+│   ├── certutil_verification.png
 │   ├── error_handling_test.png
 │   ├── hash_comparison.png
 │   ├── unchanged_hash_test.png
@@ -72,12 +72,6 @@ python filewatch.py
 5. Select the hashing algorithm:
    - Enter 1 for SHA-256.
    - Enter 2 for SHA-1.
-     
-# Create a baseline
-python filewatch_week2.py baseline
-
-# Check for file changes
-python filewatch_week2.py check
 
 ## 8. Expected Result
 The program displays the hash of each file using the selected algorithm (SHA-256 or SHA-1).
