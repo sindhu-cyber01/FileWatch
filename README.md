@@ -1,25 +1,30 @@
 # FileWatch: File Integrity Monitor
 
 ## 1. Project Description
-FileWatch is a Python-based File Integrity Monitoring (FIM) tool. It uses SHA-256 and SHA-1 hashing to generate file hashes and help identify whether files have been modified.
+FileWatch is a Python-based File Integrity Monitoring (FIM) tool. It uses SHA-256 and SHA-1 hashing to generate file hashes and detect changes in files. It also supports baseline comparison, continuous folder monitoring, configurable ignore patterns, error handling, timestamped logging, and HMAC-based baseline integrity verification.
 
 ## 2. Objective
-The main objective is to detect unauthorized or unexpected changes in files and help maintain data integrity.
+The main objective is to detect added, modified, and deleted files, identify unexpected changes, and help maintain file integrity through hashing and continuous monitoring.
 
 ## 3. Technologies Used
 - Python 3
-- hashlib – for generating SHA-256 and SHA-1 hashes
-- os – for accessing and listing files
-- json – for saving and loading the baseline.
-- argparse – for handling baseline and check commands.
+- hashlib – for generating SHA-256 and SHA-1 hashes.
+- hmac – for signing and verifying baseline integrity.
+- os – for accessing and listing files.
+- json – for saving and loading the baseline and configuration.
+- argparse – for handling baseline, check, and watch commands.
 - pytest – for automated testing.
 - datetime – for displaying file modification dates.
+- time – for continuous monitoring intervals.
+- logging – for recording file changes with timestamps.
+- fnmatch – for matching files and folders against ignore patterns.
+- math – for validating monitoring interval values.
 
 ## 4. How It Works
 
-1. The program allows the user to select a hashing algorithm (SHA-256 or SHA-1).
+1. The program allows the user to select a hashing algorithm (SHA-256 or SHA-1) in the Week 1 version.
 2. It reads files in binary mode.
-3. It generates a hash for each file using the selected algorithm.
+3. It generates a hash for each file.
 4. It displays the file name and its corresponding hash.
 5. When file contents change, the hash also changes.
 6. It handles errors such as missing files and permission issues.
@@ -33,16 +38,19 @@ FileWatch supports two hashing algorithms:
 
 SHA-256 is preferred because it provides better security than SHA-1. Therefore, SHA-256 is the default hashing algorithm in FileWatch.
 
-Users can select their preferred algorithm when running the program.
+Users can select their preferred algorithm when running the Week 1 program.
 
 ## 6. Project Structure
+
 ```text
 FileWatch/
-├── .venv/                 # Python virtual environment (not uploaded)
 ├── filewatch.py
 ├── filewatch_week2.py
 ├── test_filewatch.py
 ├── baseline.json
+├── baseline.json.sig
+├── config.json
+├── filewatch.log
 ├── .gitignore
 ├── README.md
 ├── screenshots/
@@ -51,7 +59,18 @@ FileWatch/
 │   ├── hash_comparison.png
 │   ├── unchanged_hash_test.png
 │   ├── Week2_Baseline_Creation_and_No_Changes.png
-│   └── Week2_FileWatch_Change_Report_and_Tests.png
+│   ├── Week2_FileWatch_Change_Report_and_Tests.png
+│   ├── Week3_Automated_Test_Results.png
+│   ├── Week3_Clean_Test_Folder.png
+│   ├── Week3_Configuration_and_Ignore_Patterns.png
+│   ├── Week3_Continuous_Monitoring_and_Alerts.png
+│   ├── Week3_Disappearing_File_Detection.png
+│   ├── Week3_Error_Handling_and_Recovery.png
+│   ├── Week3_Permission_Errors_and_Timestamped_Logs.png
+│   ├── Week3_Project_Structure.png
+│   ├── Week3_Real_Permission_Error_Handling.png
+│   ├── Week3_Timestamped_Change_Logs.png
+│   └── Week3_HMAC_Integrity_Verification.png
 └── test_folder/
     ├── file1.txt
     ├── file3.txt
@@ -60,34 +79,78 @@ FileWatch/
     └── file6.txt
 ```
 
+Note: `.venv/`, `__pycache__/`, `.pytest_cache/`, and `secret.key` are excluded from Git using `.gitignore`. The `secret.key` file must remain private.
+
 ## 7. How to Run
+
 1. Install Python 3.
 2. Open the project folder in VS Code.
 3. Open the terminal.
-4. Run:
+4. Run the Week 1 program:
 
 ```bash
 python filewatch.py
 ```
+
 5. Select the hashing algorithm:
    - Enter 1 for SHA-256.
    - Enter 2 for SHA-1.
 
-## 8. Expected Result
-The program displays the hash of each file using the selected algorithm (SHA-256 or SHA-1).
+### Week 2 – Create a baseline
 
-- If a file is modified, its hash value changes.
-- If a file remains unchanged, it produces the same hash when run again.
-- Missing-file and permission errors are handled successfully.
-- The user can choose between SHA-256 and SHA-1.
+```bash
+python filewatch_week2.py baseline
+```
+
+### Week 2 – Check for changes
+
+```bash
+python filewatch_week2.py check
+```
+
+### Week 3 – Start continuous monitoring
+
+```bash
+python filewatch_week2.py watch
+```
+
+Press `Ctrl+C` to stop monitoring safely.
+
+To monitor a different folder, use the `--folder` argument:
+
+```bash
+python filewatch_week2.py watch --folder "C:\Path\To\Folder"
+```
+
+By default, FileWatch monitors the `test_folder` directory.
+
+## 8. Expected Result
+
+- Displays file hashes using the selected algorithm.
+- Detects added, modified, and deleted files.
+- Reports when no changes are detected.
+- Records file size and last modified date and time.
+- Continuously monitors the selected folder in watch mode.
+- Displays coloured terminal alerts when file changes are detected.
+- Records detected changes with timestamps in `filewatch.log`.
+- Ignores files and folders matching the configured ignore patterns.
+- Handles scan errors and resumes monitoring after a successful scan.
+- Stops safely when the user presses `Ctrl+C`.
+- Retries the initial scan when folder access fails.
+- Handles missing folders and permission-denied errors without crashing.
+- Uses default settings when the configuration file or its values are invalid.
+- Verifies the HMAC signature before checking the baseline for changes.
+- Detects unauthorized modifications to the baseline when the secret key remains secure.
 
 ## 9. Ethical and Legal Note
+
 This tool is intended only to monitor files in my own test_folder.
+
 Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
 ## 10. Conclusion
-FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify file changes and support basic file integrity monitoring. SHA-256 is recommended for better security.
 
+FileWatch demonstrates how file hashing and continuous monitoring can be used to identify changes and support basic file integrity monitoring. It combines hashing, baseline comparison, automated testing, logging, real-time monitoring, and HMAC-based baseline integrity protection.
 
 ## 11. Week 2: Baseline and Change Detection
 
@@ -101,25 +164,11 @@ FileWatch demonstrates how SHA-256 and SHA-1 hashing can be used to identify fil
 - Records file size and last modified date and time.
 - Displays file metadata in the change report.
 
-### Commands
-
-**Week 2 – Create a baseline**
-
-```bash
-python filewatch_week2.py baseline
-```
-
-**Week 2 – Check for changes**
-
-```bash
-python filewatch_week2.py check
-```
-
 ### Automated Testing
 
 The project uses pytest for automated testing.
 
-Test cases include:
+Week 2 test cases include:
 - Snapshot includes files.
 - Snapshot includes subfolders.
 - Unchanged folder detection.
@@ -128,7 +177,7 @@ Test cases include:
 - Deleted file detection.
 - File metadata verification (file size, modified time, and hash).
 
-All 7 automated tests passed successfully.
+All 7 Week 2 automated tests passed successfully.
 
 ### Additional Feature: File Metadata
 
@@ -142,6 +191,90 @@ The change report displays this information for added, modified, and deleted fil
 
 An additional automated test verifies that file metadata is stored correctly.
 
-**Testing Result:** All 7 automated tests passed successfully.
+**Testing Result:** All 7 Week 2 automated tests passed successfully.
 
+## 12. Week 3: Continuous Monitoring and Alerts
 
+### Features
+
+- **Continuous Monitoring:** The `watch` command continuously monitors the selected folder for file changes.
+- **Change Logging:** Records detected changes in `filewatch.log` with date and time.
+- **Configuration File:** Uses `config.json` to configure ignore patterns and the monitoring interval.
+- **Ignore Patterns:** Supports excluding selected files and folders from monitoring.
+- **Error Handling:** Handles file access errors, missing files, and incomplete scans.
+- **Scan Recovery:** Skips change detection during incomplete scans and resumes monitoring after a successful scan.
+- **Coloured Terminal Alerts:** Displays red terminal alerts when file changes are detected.
+- **Safe Exit:** Stops monitoring safely when the user presses `Ctrl+C`.
+- **Initial Scan Retry:** Retries the initial folder scan when access errors occur.
+- **Permission Error Handling:** Handles genuine permission-denied errors without crashing.
+- **Disappearing File Handling:** Handles files that disappear during scanning.
+- **Missing Folder Handling:** Detects missing or inaccessible monitoring folders and reports the error.
+
+### Configuration
+
+The `config.json` file controls which files and folders are ignored and how frequently the folder is checked.
+
+Example:
+
+```json
+{
+    "ignore_patterns": [
+        "*.tmp",
+        ".git",
+        "__pycache__",
+        ".venv"
+    ],
+    "check_interval": 3
+}
+```
+
+The monitoring interval is set to 3 seconds by default.
+
+If the configuration file is missing, contains invalid JSON, or has invalid values, FileWatch uses safe default settings. The default monitoring interval is 3 seconds, and the default ignore pattern list is empty.
+
+### Change Logging
+
+Detected file changes are recorded in `filewatch.log`.
+
+Example:
+
+```text
+2026-12-15 18:02:04 - INFO - ADDED: reliability_test.txt
+2026-12-15 18:02:22 - INFO - MODIFIED: reliability_test.txt
+```
+
+### Testing Results
+
+Week 3 features were manually tested:
+
+- Continuous monitoring detected added, modified, and deleted files.
+- Ignore patterns successfully excluded `.tmp` files.
+- Coloured terminal alerts displayed when changes were detected.
+- Log entries recorded file changes with timestamps.
+- Genuine Windows permission-denied errors were handled without crashing.
+- Initial scanning retried while folder access was denied and succeeded after permissions were restored.
+- Incomplete scans were skipped safely without producing misleading change reports.
+- Monitoring resumed after a successful scan.
+- Disappearing files were detected and reported as deleted.
+- `Ctrl+C` stopped monitoring safely without a traceback.
+
+### Optional Stretch Goal: HMAC Baseline Integrity Verification
+
+FileWatch includes an optional HMAC-based security feature to protect the saved baseline from unauthorized modification.
+
+Features:
+- Generates a secret key stored locally in `secret.key`.
+- Uses HMAC with SHA-256 to generate a signature for `baseline.json`.
+- Saves the signature separately in `baseline.json.sig`.
+- Verifies the signature before checking for file changes.
+- Uses `hmac.compare_digest()` to compare signatures securely.
+- Rejects the baseline if its signature is missing or verification fails.
+
+The secret key must remain private. If an attacker modifies the baseline without access to the secret key, the integrity verification detects the change.
+
+**HMAC Testing Results:**
+- Valid signature verification passed.
+- Baseline tampering detection passed.
+- Missing signature detection passed.
+
+**Final Automated Testing Result:** All 19 pytest tests passed successfully.

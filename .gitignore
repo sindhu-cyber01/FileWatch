@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 .pytest_cache/
+secret.key
+filewatch_week2_backup.py
+filewatch.log
