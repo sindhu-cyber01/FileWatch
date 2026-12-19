@@ -18,7 +18,7 @@ def load_config(config_path="config.json"):
     }
 
     try:
-        with open(config_path, "r") as file:
+        with open(config_path, "r", encoding="utf-8") as file:
             config = json.load(file)
 
         if not isinstance(config, dict):
@@ -102,7 +102,7 @@ def verify_hmac(baseline_path="baseline.json"):
         with open(baseline_path, "rb") as file:
             baseline_data = file.read()
 
-        with open(signature_path, "r") as file:
+        with open(signature_path, "r", encoding="utf-8") as file:
             stored_signature = file.read().strip()
 
         expected_signature = generate_hmac(baseline_data)
@@ -222,7 +222,7 @@ def save_baseline(folder_path, baseline_path="baseline.json"):
         with open(baseline_path, "wb") as file:
             file.write(baseline_data)
 
-        with open(baseline_path + ".sig", "w") as file:
+        with open(baseline_path + ".sig", "w", encoding="utf-8") as file:
             file.write(signature)
 
     except OSError as error:
@@ -244,7 +244,7 @@ def check_changes(folder_path, baseline_path="baseline.json"):
         return
 
     try:
-        with open(baseline_path, "r") as file:
+        with open(baseline_path, "r", encoding="utf-8") as file:
             old_snapshot = json.load(file)
     except (json.JSONDecodeError, OSError) as error:
         print("Error: Could not read baseline:", error)

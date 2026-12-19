@@ -73,7 +73,7 @@ result = hash_file("missing.txt", algorithm)
 if result is None:
     print("Test passed: Missing file handled successfully!")
     
-print("\n===== Unreadable File Test =====")
+print("\n===== Directory Access Error Test =====")
 result = hash_file("test_folder", algorithm)
 if result is None:
     print("Test passed: Unreadable file handled successfully!")

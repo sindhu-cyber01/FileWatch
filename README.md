@@ -47,10 +47,13 @@ FileWatch/
 ├── filewatch.py
 ├── filewatch_week2.py
 ├── test_filewatch.py
+├── dashboard.py
+├── report.py
+├── requirements.txt
 ├── baseline.json
 ├── baseline.json.sig
 ├── config.json
-├── filewatch.log
+├── security_report.md
 ├── .gitignore
 ├── README.md
 ├── screenshots/
@@ -70,7 +73,10 @@ FileWatch/
 │   ├── Week3_Project_Structure.png
 │   ├── Week3_Real_Permission_Error_Handling.png
 │   ├── Week3_Timestamped_Change_Logs.png
-│   └── Week3_HMAC_Integrity_Verification.png
+│   ├── Week3_HMAC_Integrity_Verification.png
+│   ├── Week4_Dashboard_Charts.png
+│   ├── Week4_Dashboard_Summary.png
+│   └── Week4_Security_Report.png
 └── test_folder/
     ├── file1.txt
     ├── file3.txt
@@ -79,7 +85,7 @@ FileWatch/
     └── file6.txt
 ```
 
-Note: `.venv/`, `__pycache__/`, `.pytest_cache/`, and `secret.key` are excluded from Git using `.gitignore`. The `secret.key` file must remain private.
+**Note:** `.venv/`, `__pycache__/`, `.pytest_cache/`, `secret.key`, and `filewatch.log` are excluded from Git using `.gitignore`. The `secret.key` file must remain private.
 
 ## 7. How to Run
 
@@ -278,3 +284,97 @@ The secret key must remain private. If an attacker modifies the baseline without
 - Missing signature detection passed.
 
 **Final Automated Testing Result:** All 19 pytest tests passed successfully.
+
+## Limitations and Mitigation Strategies
+
+Although FileWatch provides file integrity monitoring, it has some limitations:
+
+### 1. Monitoring Interval
+**Limitation:** FileWatch checks for changes at regular intervals. A file created and deleted between two scans may not be detected.
+
+**Mitigation:** Use a shorter monitoring interval when more frequent checks are required.
+
+### 2. HMAC Key Security
+**Limitation:** If an attacker gains access to the secret HMAC key, they may be able to generate a valid signature for a modified baseline.
+
+**Mitigation:** Keep the secret key private, restrict file permissions, and store a secure backup separately.
+
+### 3. Log File Protection
+**Limitation:** The monitoring log is stored locally and could be modified or deleted by someone with sufficient access.
+
+**Mitigation:** Restrict access to log files and maintain secure backups or copies on a separate system.
+
+### 4. Dashboard Refresh
+**Limitation:** The dashboard does not automatically update whenever a new file change is recorded.
+
+**Mitigation:** Use the Refresh Dashboard button to load the latest log information.
+
+## 13. Week 4: Integrity Report and Dashboard
+
+### Security Dashboard
+
+FileWatch includes a Streamlit-based dashboard to provide a visual overview of file integrity events.
+
+Features:
+- Displays the total number of detected file changes.
+- Shows separate counts for added, modified, and deleted files.
+- Displays recent file changes with timestamps and filenames.
+- Provides a bar chart showing file changes by event type.
+- Provides a timeline chart showing daily file change activity.
+- Includes a refresh button to reload the latest log information.
+
+### Security Report Generator
+
+The `report.py` script generates a Markdown security report using `filewatch.log`.
+
+The report includes:
+- Report generation timestamp.
+- Total number of file changes.
+- Added, modified, and deleted file counts.
+- Recent file change history with timestamps.
+
+To generate the report:
+
+```bash
+python report.py
+```
+
+### Running the Security Dashboard
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Start the dashboard from the project root directory:
+
+```bash
+python -m streamlit run dashboard.py
+```
+
+Open the local URL displayed in the terminal, usually `http://localhost:8501`.
+
+The dashboard reads file change events from `filewatch.log`. Use the Refresh Dashboard button to reload the latest information.
+
+### Week 4 Testing Results
+
+- Dashboard launched successfully using Streamlit.
+- Change summary displayed total, added, modified, and deleted events.
+- Bar chart displayed file changes by event type.
+- Timeline chart displayed daily file change activity.
+- Markdown security report generated successfully.
+- Report recorded 10 file change events.
+- All 19 automated pytest tests passed.
+
+### Screenshots and Evidence
+
+Week 4 screenshots are available in the `screenshots/` directory:
+
+- `Week4_Dashboard_Summary.png`
+- `Week4_Dashboard_Charts.png`
+- `Week4_Security_Report.png`
+
+### Ethical Use
+
+FileWatch is intended for educational and authorized file integrity monitoring. It should only be used on files and directories that the user owns or has explicit permission to monitor. It must not be used for unauthorized access, surveillance, or tampering with other people's files.
