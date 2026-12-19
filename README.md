@@ -378,3 +378,17 @@ Week 4 screenshots are available in the `screenshots/` directory:
 ### Ethical Use
 
 FileWatch is intended for educational and authorized file integrity monitoring. It should only be used on files and directories that the user owns or has explicit permission to monitor. It must not be used for unauthorized access, surveillance, or tampering with other people's files.
+
+## Where File Integrity Monitoring Fits in Real Defence
+
+File Integrity Monitoring (FIM) is an important security control used to identify unexpected changes to files and system configurations.
+
+In real-world cybersecurity defence, FIM supports:
+
+- **SOC Monitoring:** Helps security analysts investigate unexpected file changes and suspicious activity.
+- **Incident Response:** Provides useful evidence about which files were added, modified, or deleted.
+- **Ransomware Detection:** Can help identify unusual file modifications that may indicate ransomware activity.
+- **System Integrity:** Helps administrators detect unauthorized changes to important system files and configurations.
+- **Compliance and Auditing:** Supports security monitoring and audit requirements by maintaining records of file changes.
+
+FileWatch demonstrates these concepts in a controlled test environment. It is an educational prototype, not a replacement for enterprise endpoint detection or security monitoring solutions.
