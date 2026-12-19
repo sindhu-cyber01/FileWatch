@@ -6,7 +6,20 @@ FileWatch is a Python-based File Integrity Monitoring (FIM) tool. It uses SHA-25
 ## 2. Objective
 The main objective is to detect added, modified, and deleted files, identify unexpected changes, and help maintain file integrity through hashing and continuous monitoring.
 
-## 3. Technologies Used
+## 3. Key Features
+
+- **File Hashing:** Generates SHA-256 and SHA-1 hashes to verify file integrity.
+- **Baseline Creation:** Creates and stores file integrity baselines in JSON format.
+- **Change Detection:** Identifies added, modified, and deleted files.
+- **Continuous Monitoring:** Monitors folders and generates alerts when changes occur.
+- **HMAC Protection:** Uses HMAC-SHA256 to verify baseline integrity.
+- **Event Logging:** Records file changes with timestamps in a log file.
+- **SQLite Database:** Stores file-change events persistently for future reference.
+- **Security Dashboard:** Displays recent changes, event counts, charts, and date/type filters.
+- **Security Reports:** Generates Markdown reports summarizing file integrity events.
+- **Error Handling:** Handles missing files, permission errors, and incomplete scans.
+
+## 4. Technologies Used
 - Python 3
 - hashlib – for generating SHA-256 and SHA-1 hashes.
 - hmac – for signing and verifying baseline integrity.
@@ -19,8 +32,11 @@ The main objective is to detect added, modified, and deleted files, identify une
 - logging – for recording file changes with timestamps.
 - fnmatch – for matching files and folders against ignore patterns.
 - math – for validating monitoring interval values.
+- sqlite3 – for storing and retrieving file-change events in a local SQLite database.
+- pandas – for organizing event data displayed in the dashboard.
+- Streamlit – for building the interactive security dashboard.
 
-## 4. How It Works
+## 5. How It Works
 
 1. The program allows the user to select a hashing algorithm (SHA-256 or SHA-1) in the Week 1 version.
 2. It reads files in binary mode.
@@ -29,7 +45,7 @@ The main objective is to detect added, modified, and deleted files, identify une
 5. When file contents change, the hash also changes.
 6. It handles errors such as missing files and permission issues.
 
-## 5. Hashing Algorithm Selection
+## 6. Hashing Algorithm Selection
 
 FileWatch supports two hashing algorithms:
 
@@ -40,7 +56,7 @@ SHA-256 is preferred because it provides better security than SHA-1. Therefore, 
 
 Users can select their preferred algorithm when running the Week 1 program.
 
-## 6. Project Structure
+## 7. Project Structure
 
 ```text
 FileWatch/
@@ -48,6 +64,7 @@ FileWatch/
 ├── filewatch_week2.py
 ├── test_filewatch.py
 ├── dashboard.py
+├── database.py
 ├── report.py
 ├── requirements.txt
 ├── baseline.json
@@ -87,7 +104,7 @@ FileWatch/
 
 **Note:** `.venv/`, `__pycache__/`, `.pytest_cache/`, `secret.key`, and `filewatch.log` are excluded from Git using `.gitignore`. The `secret.key` file must remain private.
 
-## 7. How to Run
+## 8. How to Run
 
 1. Install Python 3.
 2. Open the project folder in VS Code.
@@ -130,7 +147,7 @@ python filewatch_week2.py watch --folder "C:\Path\To\Folder"
 
 By default, FileWatch monitors the `test_folder` directory.
 
-## 8. Expected Result
+## 9. Expected Result
 
 - Displays file hashes using the selected algorithm.
 - Detects added, modified, and deleted files.
@@ -148,17 +165,17 @@ By default, FileWatch monitors the `test_folder` directory.
 - Verifies the HMAC signature before checking the baseline for changes.
 - Detects unauthorized modifications to the baseline when the secret key remains secure.
 
-## 9. Ethical and Legal Note
+## 10. Ethical and Legal Note
 
 This tool is intended only to monitor files in my own test_folder.
 
 Scanning or attacking systems without permission is illegal. Always use this tool only on files and systems you own or have permission to access.
 
-## 10. Conclusion
+## 11. Conclusion
 
 FileWatch demonstrates how file hashing and continuous monitoring can be used to identify changes and support basic file integrity monitoring. It combines hashing, baseline comparison, automated testing, logging, real-time monitoring, and HMAC-based baseline integrity protection.
 
-## 11. Week 2: Baseline and Change Detection
+## 12. Week 2: Baseline and Change Detection
 
 ### Features
 - Creates a baseline of file hashes and saves it in baseline.json.
@@ -199,7 +216,7 @@ An additional automated test verifies that file metadata is stored correctly.
 
 **Testing Result:** All 7 Week 2 automated tests passed successfully.
 
-## 12. Week 3: Continuous Monitoring and Alerts
+## 13. Week 3: Continuous Monitoring and Alerts
 
 ### Features
 
@@ -309,11 +326,11 @@ Although FileWatch provides file integrity monitoring, it has some limitations:
 
 **Mitigation:** Use the Refresh Dashboard button to load the latest log information.
 
-## 13. Week 4: Integrity Report and Dashboard
+## 14. Week 4: Integrity Report and Dashboard
 
 ### Security Dashboard
 
-FileWatch includes a Streamlit-based dashboard to provide a visual overview of file integrity events.
+FileWatch includes a Streamlit-based dashboard to provide a visual overview of file integrity events stored in an SQLite database.
 
 Features:
 - Displays the total number of detected file changes.
@@ -321,7 +338,10 @@ Features:
 - Displays recent file changes with timestamps and filenames.
 - Provides a bar chart showing file changes by event type.
 - Provides a timeline chart showing daily file change activity.
-- Includes a refresh button to reload the latest log information.
+- Supports filtering events by event type (ADDED, MODIFIED, DELETED).
+- Supports filtering events by start date and end date.
+- Stores file-change events persistently in `filewatch.db`.
+- Includes a refresh button to reload the latest database information.
 
 ### Security Report Generator
 
@@ -355,7 +375,7 @@ python -m streamlit run dashboard.py
 
 Open the local URL displayed in the terminal, usually `http://localhost:8501`.
 
-The dashboard reads file change events from `filewatch.log`. Use the Refresh Dashboard button to reload the latest information.
+The dashboard reads file-change events from the SQLite database (`filewatch.db`). It supports filtering by event type and date range. Use the Refresh Dashboard button to reload the latest database information.
 
 ### Week 4 Testing Results
 
@@ -366,6 +386,9 @@ The dashboard reads file change events from `filewatch.log`. Use the Refresh Das
 - Markdown security report generated successfully.
 - Report recorded 10 file change events.
 - All 19 automated pytest tests passed.
+- SQLite database successfully stored added, modified, and deleted file events.
+- Dashboard successfully loaded event records from SQLite.
+- Event type and date range filters displayed the expected results.
 
 ### Screenshots and Evidence
 

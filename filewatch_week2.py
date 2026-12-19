@@ -9,7 +9,7 @@ import logging
 import fnmatch
 import math
 from datetime import datetime
-
+from database import initialize_database, record_event
 
 def load_config(config_path="config.json"):
     default_config = {
@@ -326,6 +326,8 @@ def watch_folder(folder_path):
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
+    
+    initialize_database()
 
     print("\nFileWatch is now monitoring:", folder_path)
     print("Checking every", interval, "seconds.")
@@ -384,14 +386,17 @@ def watch_folder(folder_path):
                 for filename in sorted(added):
                     print("[ADDED]", filename)
                     logging.info("ADDED: %s", filename)
+                    record_event("ADDED", filename)
 
                 for filename in sorted(modified):
                     print("[MODIFIED]", filename)
                     logging.info("MODIFIED: %s", filename)
+                    record_event("MODIFIED", filename)
 
                 for filename in sorted(deleted):
                     print("[DELETED]", filename)
                     logging.info("DELETED: %s", filename)
+                    record_event("DELETED", filename)
 
             previous_snapshot = current_snapshot
 
