@@ -1,5 +1,6 @@
 
 import streamlit as st
+from database import initialize_database, get_events
 import pandas as pd
 import os
 import re
@@ -18,40 +19,43 @@ st.caption("File Integrity Monitoring — Security Overview")
 
 LOG_FILE = "filewatch.log"
 
-# Read log file
-def load_logs():
-    if not os.path.exists(LOG_FILE):
-        return []
-
-    try:
-        with open(LOG_FILE, "r", encoding="utf-8") as file:
-            return file.readlines()
-    except OSError as error:
-        st.error(f"Unable to read log file: {error}")
-        return []
-
-logs = load_logs()
-
-# Extract file change events
-events = []
-
-for line in logs:
-    match = re.search(
-        r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}).*?\b(ADDED|MODIFIED|DELETED)\b:?\s*(.*)",
-        line
-    )
-
-    if match:
-        events.append({
-            "Timestamp": match.group(1),
-            "Event": match.group(2),
-            "File": match.group(3).strip()
-        })
+# Load events from SQLite database
+initialize_database()
+events = get_events()
 
 df = pd.DataFrame(
     events,
     columns=["Timestamp", "Event", "File"]
 )
+
+# Event type filter
+st.subheader("🔎 Filter Events")
+
+selected_event = st.selectbox(
+    "Filter by event type",
+    ["All", "ADDED", "MODIFIED", "DELETED"]
+)
+
+if selected_event != "All":
+    df = df[df["Event"] == selected_event]
+
+# Date filters
+df["Timestamp"] = pd.to_datetime(df["Timestamp"], errors="coerce")
+df = df.dropna(subset=["Timestamp"])
+
+date_col1, date_col2 = st.columns(2)
+
+with date_col1:
+    start_date = st.date_input("Start date", value=None)
+
+with date_col2:
+    end_date = st.date_input("End date", value=None)
+
+if start_date:
+    df = df[df["Timestamp"].dt.date >= start_date]
+
+if end_date:
+    df = df[df["Timestamp"].dt.date <= end_date]
 
 # Summary metrics
 st.subheader("📊 Change Summary")
