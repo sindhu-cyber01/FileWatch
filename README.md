@@ -93,7 +93,9 @@ FileWatch/
 │   ├── Week3_HMAC_Integrity_Verification.png
 │   ├── Week4_Dashboard_Charts.png
 │   ├── Week4_Dashboard_Summary.png
-│   └── Week4_Security_Report.png
+│   ├── Week4_Security_Report.png
+│   ├── Week4_SQLite_Dashboard_Filters.png
+│   └── Week4_SQLite_Database_Events.png
 └── test_folder/
     ├── file1.txt
     ├── file3.txt
@@ -324,7 +326,7 @@ Although FileWatch provides file integrity monitoring, it has some limitations:
 ### 4. Dashboard Refresh
 **Limitation:** The dashboard does not automatically update whenever a new file change is recorded.
 
-**Mitigation:** Use the Refresh Dashboard button to load the latest log information.
+**Mitigation:** Use the Refresh Dashboard button to load the latest events from the SQLite database.
 
 ## 14. Week 4: Integrity Report and Dashboard
 
