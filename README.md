@@ -73,6 +73,7 @@ FileWatch/
 ├── security_report.md
 ├── .gitignore
 ├── README.md
+├── FileWatch_Week4_Demo_Compressed.mp4
 ├── screenshots/
 │   ├── certutil_verification.png
 │   ├── error_handling_test.png
@@ -399,6 +400,10 @@ Week 4 screenshots are available in the `screenshots/` directory:
 - `Week4_Dashboard_Summary.png`
 - `Week4_Dashboard_Charts.png`
 - `Week4_Security_Report.png`
+- `Week4_SQLite_Dashboard_Filters.png`
+- `Week4_SQLite_Database_Events.png`
+
+**Demo Video:** [Watch FileWatch Week 4 Demo](FileWatch_Week4_Demo_Compressed.mp4)
 
 ### Ethical Use
 
