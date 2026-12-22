@@ -78,10 +78,27 @@ def hash_file(path):
         return None
 
 
-def generate_hmac(data, key_path="secret.key"):
+def generate_hmac(data, key_path="secret.key", create_if_missing=False):
     try:
-        with open(key_path, "rb") as key_file:
-            secret_key = bytes.fromhex(key_file.read().decode().strip())
+        if not os.path.exists(key_path):
+            if not create_if_missing:
+                raise FileNotFoundError(
+                    "Secret key not found. Restore the original key."
+                )
+
+            secret_key = secrets.token_bytes(32)
+
+            with open(key_path, "xb") as key_file:
+                key_file.write(secret_key.hex().encode("utf-8"))
+
+        else:
+            with open(key_path, "rb") as key_file:
+                secret_key = bytes.fromhex(
+                    key_file.read().decode().strip()
+                )
+
+        if len(secret_key) != 32:
+            raise ValueError("Secret key must contain 32 bytes.")
 
         signature = hmac.new(
             secret_key,
@@ -212,7 +229,15 @@ def save_baseline(folder_path, baseline_path="baseline.json"):
     
     baseline_data = json.dumps(snapshot, indent=4).encode("utf-8")
 
-    signature = generate_hmac(baseline_data)
+    create_key = (
+        not os.path.exists(baseline_path)
+        and not os.path.exists(baseline_path + ".sig")
+    )
+
+    signature = generate_hmac(
+        baseline_data,
+        create_if_missing=create_key
+    )
 
     if signature is None:
         print("Error: Baseline not saved because HMAC signing failed.")

@@ -340,3 +340,47 @@ def test_hmac_missing_signature_fails(tmp_path, monkeypatch):
     baseline.write_text('{"file1.txt": "abc"}')
 
     assert filewatch_week2.verify_hmac(str(baseline)) is False
+
+def test_new_baseline_creates_secret_key(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    folder = tmp_path / "test_folder"
+    folder.mkdir()
+    (folder / "sample.txt").write_text("FileWatch test")
+
+    baseline_path = tmp_path / "baseline.json"
+
+    filewatch_week2.save_baseline(
+        str(folder),
+        str(baseline_path)
+    )
+
+    key_path = tmp_path / "secret.key"
+
+    assert key_path.exists()
+    assert len(bytes.fromhex(key_path.read_text())) == 32
+    assert baseline_path.exists()
+    assert (tmp_path / "baseline.json.sig").exists()
+    assert filewatch_week2.verify_hmac(str(baseline_path)) is True
+
+def test_existing_baseline_does_not_create_replacement_key(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    folder = tmp_path / "test_folder"
+    folder.mkdir()
+    (folder / "sample.txt").write_text("FileWatch test")
+
+    baseline_path = tmp_path / "baseline.json"
+    signature_path = tmp_path / "baseline.json.sig"
+
+    baseline_path.write_text('{"original": "baseline"}')
+    signature_path.write_text("original-signature")
+
+    filewatch_week2.save_baseline(
+        str(folder),
+        str(baseline_path)
+    )
+
+    assert not (tmp_path / "secret.key").exists()
+    assert baseline_path.read_text() == '{"original": "baseline"}'
+    assert signature_path.read_text() == "original-signature"

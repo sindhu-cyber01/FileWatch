@@ -296,6 +296,14 @@ Features:
 - Uses `hmac.compare_digest()` to compare signatures securely.
 - Rejects the baseline if its signature is missing or verification fails.
 
+### HMAC Secret Key Setup
+
+- When creating a new baseline for the first time, FileWatch automatically generates a 32-byte secret key and stores it locally in `secret.key`.
+- The key is reused for future baseline creation and verification.
+- The `secret.key` file is excluded from Git and must never be uploaded or shared.
+- If an existing baseline is present but the secret key is missing, FileWatch refuses to generate a replacement key. Restore the original key from a secure backup to verify that baseline.
+- If both the baseline and its signature are absent, FileWatch can safely generate a new key when creating a new baseline.
+
 The secret key must remain private. If an attacker modifies the baseline without access to the secret key, the integrity verification detects the change.
 
 **HMAC Testing Results:**
@@ -303,7 +311,7 @@ The secret key must remain private. If an attacker modifies the baseline without
 - Baseline tampering detection passed.
 - Missing signature detection passed.
 
-**Final Automated Testing Result:** All 19 pytest tests passed successfully.
+**Final Automated Testing Result:** All 21 pytest tests passed successfully.
 
 ## Limitations and Mitigation Strategies
 
@@ -388,7 +396,7 @@ The dashboard reads file-change events from the SQLite database (`filewatch.db`)
 - Timeline chart displayed daily file change activity.
 - Markdown security report generated successfully.
 - Report recorded 10 file change events.
-- All 19 automated pytest tests passed.
+- All 21 automated pytest tests passed.
 - SQLite database successfully stored added, modified, and deleted file events.
 - Dashboard successfully loaded event records from SQLite.
 - Event type and date range filters displayed the expected results.

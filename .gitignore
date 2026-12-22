@@ -5,3 +5,4 @@ secret.key
 filewatch_week2_backup.py
 filewatch.log
 filewatch.db
+backup_before_key_fix/

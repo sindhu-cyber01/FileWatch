@@ -1,10 +1,6 @@
-
 import streamlit as st
-from database import initialize_database, get_events
 import pandas as pd
-import os
-import re
-from collections import Counter
+from database import initialize_database, get_events
 
 # Page configuration
 st.set_page_config(
@@ -51,6 +47,10 @@ with date_col1:
 with date_col2:
     end_date = st.date_input("End date", value=None)
 
+if start_date and end_date and start_date > end_date:
+    st.warning("Start date cannot be later than end date.")
+    st.stop()
+
 if start_date:
     df = df[df["Timestamp"].dt.date >= start_date]
 
@@ -81,7 +81,7 @@ if not df.empty:
         hide_index=True
     )
 else:
-    st.info("No file change events found in filewatch.log.")
+    st.info("No file change events found in the SQLite database.")
 
 st.divider()
 
